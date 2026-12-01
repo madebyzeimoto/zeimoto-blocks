@@ -55,6 +55,7 @@ export default {
         h("div", { class: "k-block-type-lead-cta" }, [
           h(pagepicker, {
             ...this.field("cta", {}),
+            empty: "Select Page",
             disabled: this.disabled,
             endpoints: {
               ...this.endpoints,

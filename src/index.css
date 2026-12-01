@@ -20,7 +20,6 @@
 .k-block-type-quote-grid {
   display: inline-grid;
   grid-template-columns: 2fr 1fr 1fr;
-  gap: 0;
 }
 
 .k-block-type-quote-citation,
@@ -33,8 +32,8 @@
 }
 
 .k-block-type-quote-grid {
-  column-gap: var(--spacing-3);
-  row-gap: var(--spacing-3);
+  column-gap: var(--zeimoto-panel-gap, var(--spacing-3));
+  row-gap: var(--zeimoto-panel-gap, var(--spacing-3));
 }
 
 .k-block-type-quote-citation {
@@ -102,6 +101,7 @@
 .zeimoto-blocks-quote-fixed .k-block-type-quote-grid {
   display: grid;
   margin-inline: var(--spacing-3);
+  margin-inline-end: var(--spacing-6);
   padding-inline-start: var(--spacing-3);
   padding-block-end: var(--spacing-3);
   margin-block-end: 0;
@@ -144,10 +144,32 @@
 
 .k-block-type-lead-cta {
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: var(--spacing-3);
+  gap: var(--zeimoto-panel-gap, var(--spacing-3));
   padding-block-start: var(--spacing-2);
+}
+
+.k-block-container {
+  container-type: inline-size;
+}
+
+@container (max-width: 50rem) {
+  .k-block-type-quote-grid,
+  .k-block-type-lead-cta {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .k-block-type-lead-cta {
+    width: 100%;
+  }
+
+  .k-block-type-quote-grid {
+    box-sizing: border-box;
+    max-width: 100%;
+    width: auto;
+  }
 }
 
 .zeimoto-blocks-lead-fixed .k-block-type-lead-cta {
@@ -185,16 +207,19 @@
   padding-block: 0;
 }
 
-@media (max-width: 40rem) {
-  .k-block-type-quote-grid,
-  .k-block-type-lead-cta {
-    grid-template-columns: 1fr;
-  }
-}
-
 .k-block-type-lead-cta-page .k-empty {
   --theme-color-text: var(--input-color-placeholder);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-content: start !important;
+  justify-items: start;
   color: var(--input-color-placeholder);
+  min-width: 0;
+  overflow: hidden;
+  padding-inline-end: var(--spacing-3);
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .k-block-type-lead-cta .k-block-type-lead-cta-label,

@@ -19,6 +19,7 @@ export default {
         collection,
         {
           ...this.collection,
+          empty: this.emptyProps,
           link: !this.disabled,
           items: this.selected.map((item) => ({ ...item, link: this.disabled ? false : this.open })),
           onEmpty: this.disabled ? undefined : this.open,
