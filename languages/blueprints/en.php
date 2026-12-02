@@ -32,6 +32,8 @@ return [
         "role-placeholder" => "Role …",
         "source" => "Source",
         "source-type" => "Source type",
+        "source-internal" => "Internal Source",
+        "source-external" => "External Source",
       ],
       "lead" => [
         "name" => "Lead",

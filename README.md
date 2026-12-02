@@ -208,6 +208,14 @@ Public interface text uses `t()` with plugin-registered English defaults:
 (“Source”), and `zeimoto-blocks-image-unavailable` (“This image is currently
 unavailable.”). The kit lets project language files override these keys.
 
+## Panel text
+
+Panel labels, help, placeholders, and toggle texts use `zeimoto-blocks.*` keys
+from `languages/blueprints/en.php`, or Kirby's own keys where Kirby already
+names the field. The contract tests fail when blueprint text is a literal
+string or names a key that does not exist; only the heading levels `H2`–`H6`
+and the `https://example.com` placeholder stay literal.
+
 ## Lead editor
 
 The lead preview edits its text inline with the same Writer configuration as

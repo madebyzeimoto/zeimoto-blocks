@@ -44,8 +44,8 @@ fields:
     label:
       "*": zeimoto-blocks.blocks.quote.source-type
     text:
-      - "Internal Source"
-      - "External Source"
+      - "*": zeimoto-blocks.blocks.quote.source-internal
+      - "*": zeimoto-blocks.blocks.quote.source-external
     default: true
     width: 3/6
   width:
