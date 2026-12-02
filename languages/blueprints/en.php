@@ -12,7 +12,18 @@ declare(strict_types=1);
 return [
   "zeimoto-blocks" => [
     "fields" => [
-      "width" => "Width",
+      "width" => [
+        "label" => "Width",
+        "options" => [
+          "narrowest" => "Narrowest",
+          "narrower" => "Narrower",
+          "narrow" => "Narrow",
+          "base" => "Base",
+          "wide" => "Wide",
+          "wider" => "Wider",
+          "widest" => "Widest",
+        ],
+      ],
       "ratio-placeholder" => "Auto",
     ],
     "blocks" => [

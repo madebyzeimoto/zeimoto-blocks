@@ -13,6 +13,7 @@ namespace Zeimoto\Blocks\Tests;
 
 use Kirby\Cms\Block;
 use Kirby\Cms\Blueprint;
+use Kirby\Data\Yaml;
 use Kirby\Form\Field;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -22,15 +23,10 @@ final class ContractTest extends PluginTestCase
   {
     $this->app();
     $field = Blueprint::extend("fields/zeimoto-blocks/width");
-    self::assertSame([
-      "narrowest" => "Narrowest",
-      "narrower" => "Narrower",
-      "narrow" => "Narrow",
-      "base" => "Base",
-      "wide" => "Wide",
-      "wider" => "Wider",
-      "widest" => "Widest",
-    ], $field["options"]);
+    self::assertSame(
+      ["narrowest", "narrower", "narrow", "base", "wide", "wider", "widest"],
+      array_keys($field["options"]),
+    );
     self::assertSame("narrow", $field["default"]);
 
     $block = new Block(["type" => "code", "content" => ["code" => "test", "width" => "widest"]]);
@@ -135,6 +131,28 @@ final class ContractTest extends PluginTestCase
     self::assertSame("Auto", t("zeimoto-blocks.fields.ratio-placeholder"));
     self::assertSame(["*" => "zeimoto-blocks.blocks.lead.name"], Blueprint::extend("blocks/lead")["name"]);
     self::assertSame(["*" => "zeimoto-blocks.fields.ratio-placeholder"], Blueprint::extend("fields/zeimoto-blocks/ratio")["placeholder"]);
+    self::assertSame("Width", t("zeimoto-blocks.fields.width.label"));
+    self::assertSame("Narrowest", t("zeimoto-blocks.fields.width.options.narrowest"));
+    self::assertSame(["*" => "zeimoto-blocks.fields.width.options.narrowest"], Blueprint::extend("fields/zeimoto-blocks/width")["options"]["narrowest"]);
+  }
+
+  public function testBlueprintTranslationKeysExist(): void
+  {
+    $translations = (require dirname(__DIR__) . "/languages/flatten-blueprint-translations.php")(
+      require dirname(__DIR__) . "/languages/blueprints/en.php",
+    );
+    $keys = [];
+    foreach ([...glob(dirname(__DIR__) . "/blueprints/blocks/*.yml"), ...glob(dirname(__DIR__) . "/blueprints/fields/*.yml")] as $file) {
+      $blueprint = Yaml::read($file);
+      array_walk_recursive($blueprint, function (mixed $value, string|int $key) use (&$keys): void {
+        if ($key === "*") {
+          $keys[] = $value;
+        }
+      });
+    }
+
+    self::assertNotEmpty($keys);
+    self::assertSame([], array_values(array_diff($keys, array_keys($translations))));
   }
 
   public function testEmptyImageAndTextRemainQuiet(): void
