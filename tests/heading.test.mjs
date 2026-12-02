@@ -29,7 +29,9 @@ for (const inline of [false, true, undefined]) {
   test(`heading layout follows toolbar.inline=${inline}`, () => {
     const updates = []
     const editor = {
-      $attrs: {}, disabled: false, keys: { Enter: () => {} },
+      $attrs: {},
+      disabled: false,
+      keys: { Enter: () => {} },
       content: { text: "Heading", level: "h2" },
       textField: { toolbar: inline === undefined ? undefined : { inline }, marks: ["bold"] },
       levels: [{ value: "h2" }, { value: "h3" }],

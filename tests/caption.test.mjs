@@ -27,7 +27,12 @@ const caption = context.component
 
 test("media captions use a fixed toolbar and preserve native rich text updates", () => {
   const events = []
-  const editor = { disabled: true, marks: ["bold", "italic", "link"], value: "<strong>Caption</strong>", $emit: (...args) => events.push(args) }
+  const editor = {
+    disabled: true,
+    marks: ["bold", "italic", "link"],
+    value: "<strong>Caption</strong>",
+    $emit: (...args) => events.push(args),
+  }
   const tree = caption.render.call(editor, h)
   assert.equal(caption.extends, "k-block-figure-caption")
   assert.equal(tree.tag, "figcaption")

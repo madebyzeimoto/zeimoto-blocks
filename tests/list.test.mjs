@@ -30,7 +30,11 @@ test("list forwards fixed toolbar settings without replacing native input handli
     disabled: true,
     keys: { "Mod-Enter": () => {} },
     content: { text: "<ul><li>First</li></ul>" },
-    textField: { marks: ["bold", "italic", "strike", "|", "link", "|", "clear"], nodes: ["bulletList", "orderedList"], toolbar: { inline: false } },
+    textField: {
+      marks: ["bold", "italic", "strike", "|", "link", "|", "clear"],
+      nodes: ["bulletList", "orderedList"],
+      toolbar: { inline: false },
+    },
     update: (value) => updates.push(value),
   }
   const tree = list.render.call(editor, h)
@@ -53,7 +57,6 @@ test("list retains floating toolbar and both list types when settings are omitte
   assert.equal(Array.from(tree.data.attrs.nodes).join(","), "bulletList,orderedList")
   assert.equal(tree.data.class[1]["zeimoto-blocks-list-fixed"], false)
 })
-
 
 test("list passes editor settings to Kirby's input wrapper", () => {
   const editor = {

@@ -31,7 +31,9 @@ test("quote editor renders all fields and preserves input updates without compil
     disabled: true,
     content: { text: "Quote", citation: "Author", role: "Designer", source: "https://example.test" },
     textField: { placeholder: "Text", marks: ["bold"], nodes: ["paragraph"], toolbar: { inline: false } },
-    citationField: { placeholder: "Author" }, roleField: { placeholder: "Role" }, sourceField: { placeholder: "URL" },
+    citationField: { placeholder: "Author" },
+    roleField: { placeholder: "Role" },
+    sourceField: { placeholder: "URL" },
     update: (value) => updates.push(value),
   }
   const tree = quote.render.call(editor, h)
@@ -49,7 +51,6 @@ test("quote editor renders all fields and preserves input updates without compil
   assert.equal(inputs[0].data.props.inline, false)
   assert.equal(inputs[0].data.props.toolbar, editor.textField.toolbar)
 })
-
 
 test("quote retains the floating toolbar when configuration is omitted", () => {
   const editor = { content: {}, textField: {}, citationField: {}, roleField: {}, sourceField: {} }

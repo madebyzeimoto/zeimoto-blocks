@@ -59,7 +59,14 @@ test("lead editor renders text and CTA controls and preserves updates", () => {
 })
 
 test("lead retains the floating toolbar and prompts for a page when empty", () => {
-  const editor = { content: {}, textField: {}, ctaLabelField: {}, ctaIds: [], field: () => ({}), endpoints: { field: "blocks" } }
+  const editor = {
+    content: {},
+    textField: {},
+    ctaLabelField: {},
+    ctaIds: [],
+    field: () => ({}),
+    endpoints: { field: "blocks" },
+  }
   const tree = lead.render.call(editor, h)
   assert.equal(tree.children[0].data.props.toolbar.inline, true)
   assert.equal(tree.data.class[1]["zeimoto-blocks-lead-fixed"], false)

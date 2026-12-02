@@ -20,7 +20,7 @@ export default {
     },
     ctaIds() {
       return (this.content.cta ?? [])
-        .map((page) => (typeof page === "string" ? page : page?.uuid ?? page?.id))
+        .map((page) => (typeof page === "string" ? page : (page?.uuid ?? page?.id)))
         .filter(Boolean)
     },
   },
