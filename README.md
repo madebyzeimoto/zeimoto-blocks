@@ -210,11 +210,12 @@ unavailable.”). The kit lets project language files override these keys.
 
 ## Panel text
 
-Panel labels, help, placeholders, and toggle texts use `zeimoto-blocks.*` keys
-from `languages/blueprints/en.php`, or Kirby's own keys where Kirby already
-names the field. The contract tests fail when blueprint text is a literal
-string or names a key that does not exist; only the heading levels `H2`–`H6`
-and the `https://example.com` placeholder stay literal.
+Panel labels, help, and placeholders use `zeimoto-blocks.*` keys from
+`languages/blueprints/en.php`, or Kirby's own keys where Kirby already names the
+field. Toggle texts always use plugin keys. The contract tests fail when
+blueprint text is a literal string, names a key that does not exist, or uses a
+Kirby core key as toggle text; only the heading levels `H2`–`H6` and the
+`https://example.com` placeholder stay literal.
 
 ## Lead editor
 

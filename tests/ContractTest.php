@@ -13,6 +13,7 @@ namespace Zeimoto\Blocks\Tests;
 
 use Kirby\Cms\Block;
 use Kirby\Cms\Blueprint;
+use Kirby\Data\Json;
 use Kirby\Data\Yaml;
 use Kirby\Form\Field;
 use Kirby\Toolkit\I18n;
@@ -158,22 +159,29 @@ final class ContractTest extends PluginTestCase
 
   public function testBlueprintTextUsesTranslationKeys(): void
   {
-    $this->app();
+    $app = $this->app();
+    $core = Json::read($app->root("i18n:translations") . "/en.json");
     // Heading levels and the example URL read the same in every language.
     $literals = ["H2", "H3", "H4", "H5", "H6", "https://example.com"];
     $properties = ["label", "title", "name", "help", "placeholder", "empty", "text"];
     // Children of these keys are names chosen by the blueprint, not properties.
     $names = ["fields", "tabs", "columns", "sections", "fieldsets", "options"];
     $problems = [];
-    $check = function (string $file, string $key, mixed $value) use (&$check, &$problems, $literals): void {
+    $check = function (string $file, string $key, mixed $value, bool $toggle = false) use (&$check, &$problems, $literals, $core): void {
       // A toggle's text is a list of two values, each translated separately.
       if ($key === "text" && is_array($value) && array_is_list($value)) {
         foreach ($value as $item) {
-          $check($file, $key, $item);
+          $check($file, $key, $item, true);
         }
         return;
       }
       $text = is_array($value) && array_keys($value) === ["*"] ? $value["*"] : $value;
+      // Kirby's words for a state can read wrongly beside the plugin's, such as
+      // German "Gesperrt" for disabled, so the plugin owns both toggle words.
+      if ($toggle && is_string($text) && array_key_exists($text, $core)) {
+        $problems[] = $file . ": " . $key . " " . json_encode($value) . " is a Kirby core key";
+        return;
+      }
       if (!is_string($text) || (I18n::translate($text, null, "en") === null && !in_array($text, $literals, true))) {
         $problems[] = $file . ": " . $key . " " . json_encode($value);
       }

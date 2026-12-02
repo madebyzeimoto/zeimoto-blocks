@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace Zeimoto\Blocks\Tests;
 
+use Composer\InstalledVersions;
 use Kirby\Cms\App;
 use PHPUnit\Framework\TestCase;
 
@@ -33,13 +34,15 @@ abstract class PluginTestCase extends TestCase
     \Kirby\Email\Email::$emails = [];
     $plugin = dirname(__DIR__);
     symlink($plugin, $this->directory . "/plugins/" . basename($plugin));
-    $dependencies = getenv("ZEIMOTO_TEST_PLUGINS") ?: $plugin . "/site/plugins";
+    // Composer records where it installed each declared dependency, in the
+    // kit and in a standalone checkout alike.
     foreach (["image", "writer"] as $name) {
-      $path = $dependencies . "/zeimoto-" . $name;
-      if (!is_dir($path)) {
-        throw new \RuntimeException("Missing declared plugin dependency: " . $path);
+      $package = "zeimoto/" . $name;
+      $path = InstalledVersions::isInstalled($package) ? InstalledVersions::getInstallPath($package) : null;
+      if ($path === null || !is_dir($path)) {
+        throw new \RuntimeException("Missing declared plugin dependency: " . $package);
       }
-      symlink($path, $this->directory . "/plugins/zeimoto-" . $name);
+      symlink(realpath($path), $this->directory . "/plugins/zeimoto-" . $name);
     }
   }
 
