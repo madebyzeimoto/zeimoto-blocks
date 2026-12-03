@@ -13,7 +13,7 @@ declare(strict_types=1);
 $text     = $block->text();
 $ctaLabel = $block->ctaLabel();
 $cta      = $block->cta()->toPage();
-$width    = $block->width()->or("narrow")->value();
+$width    = $block->width()->or("base")->value();
 ?>
 
 <?php if ($text->isNotEmpty() || $cta !== null): ?>

@@ -150,7 +150,7 @@ custom links or open the full image in the lightbox. Block alt text overrides
 file alt text for individual images; gallery items use file alt text. An empty
 alt attribute remains present when no description is available.
 
-All bundled blocks default to the Narrow width. Authors can select any other
+All bundled blocks default to the Base width. Authors can select any other
 named MDS width, and saved selections remain unchanged.
 
 External URLs remain ordinary image elements. Their existing CSS ratio/crop
@@ -224,4 +224,4 @@ quote, forwarding `toolbar` (`inline: false` by default). The CTA label is an
 inline text input; the CTA page button opens Kirby's page picker dialog,
 limited to the blueprint's `query` (listed top-level pages by default).
 The frontend renders one `mds-blocks-lead` root carrying the shared `data-width`
-value, Narrow by default, like every other bundled block.
+value, Base by default, like every other bundled block.

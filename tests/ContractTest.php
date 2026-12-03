@@ -29,13 +29,13 @@ final class ContractTest extends PluginTestCase
       ["narrowest", "narrower", "narrow", "base", "wide", "wider", "widest"],
       array_keys($field["options"]),
     );
-    self::assertSame("narrow", $field["default"]);
+    self::assertSame("base", $field["default"]);
 
     $block = new Block(["type" => "code", "content" => ["code" => "test", "width" => "widest"]]);
     self::assertStringContainsString('data-width="widest"', snippet("blocks/code", ["block" => $block], true));
 
     $block = new Block(["type" => "code", "content" => ["code" => "test"]]);
-    self::assertStringContainsString('data-width="narrow"', snippet("blocks/code", ["block" => $block], true));
+    self::assertStringContainsString('data-width="base"', snippet("blocks/code", ["block" => $block], true));
   }
 
   public function testListToolbarSurvivesFieldsetSerialization(): void
@@ -100,7 +100,7 @@ final class ContractTest extends PluginTestCase
   {
     $this->app([], ["children" => [["slug" => "about", "num" => 1, "content" => ["title" => "About"]]]]);
     $html = snippet("blocks/lead", ["block" => new Block(["type" => "lead", "content" => ["text" => "Hello <strong>world</strong>", "cta" => "- about", "ctaLabel" => "Learn & more"]])], true);
-    self::assertStringContainsString('class="mds-blocks-lead" data-width="narrow"', $html);
+    self::assertStringContainsString('class="mds-blocks-lead" data-width="base"', $html);
     self::assertStringContainsString('class="mds-blocks-lead-text mds-lead">Hello <strong>world</strong></p>', $html);
     self::assertStringContainsString('href="http://localhost/about"', $html);
     self::assertStringContainsString(">Learn &amp; more</a>", $html);

@@ -5,7 +5,7 @@
 type: select
 label:
   "*": zeimoto-blocks.fields.width.label
-default: narrow
+default: base
 options:
   narrowest:
     "*": zeimoto-blocks.fields.width.options.narrowest
