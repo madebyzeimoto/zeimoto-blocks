@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "kirbyup src/index.js",
-    "dev": "kirbyup serve src/index.js"
+    "dev": "kirbyup dev src/index.js"
   },
   "devDependencies": {
     "kirbyup": "^4.0.0-beta.2"
