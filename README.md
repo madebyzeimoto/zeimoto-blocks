@@ -18,9 +18,7 @@ the field that holds it.
 Everything this plugin owns is named `blocks`: the `zeimoto/blocks` package,
 the `zeimoto-blocks-*` Panel field and classes, the `fields/zeimoto-blocks/*`
 blueprints, the `zeimoto-blocks/*` snippets, and the `.mds-blocks-{type}` frontend
-block roots. Containers belong to the host. The kit's generic container for
-blocks on any page is `.mds-blocks` with its `.mds-blocks-box`, so `box` is
-not available as a block type name.
+block roots. Containers belong to the host.
 
 ## Installation
 
