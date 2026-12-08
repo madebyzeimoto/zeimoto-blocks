@@ -122,7 +122,7 @@ final class ContractTest extends PluginTestCase
     self::assertSame("This image is currently unavailable.", t("zeimoto-blocks-image-unavailable"));
 
     $html = snippet("blocks/quote", ["block" => new Block(["type" => "quote", "content" => ["text" => "Quoted", "source" => "https://example.com"]])], true);
-    self::assertStringContainsString('class="mds-blocks-quote-source"', $html);
+    self::assertStringContainsString('class="mds-blocks-link"', $html);
     self::assertStringContainsString(">Source</a>", $html);
   }
 
