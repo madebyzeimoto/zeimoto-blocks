@@ -58,14 +58,16 @@ if ($block->location()->value() === "kirby") {
 
 <?php if ($videoHtml !== null): ?>
   <div id="<?= esc($block->id()) ?>" class="mds-blocks-video" data-width="<?= esc($width) ?>">
-    <figure class="mds-blocks-video-group">
-      <?= $videoHtml ?>
+    <div class="mds-blocks-video-box">
+      <figure class="mds-blocks-video-group">
+        <?= $videoHtml ?>
 
-      <?php if ($caption->isNotEmpty()): ?>
-        <figcaption class="mds-blocks-video-caption">
-          <?= $caption ?>
-        </figcaption>
-      <?php endif ?>
-    </figure>
+        <?php if ($caption->isNotEmpty()): ?>
+          <figcaption class="mds-blocks-video-caption">
+            <?= $caption ?>
+          </figcaption>
+        <?php endif ?>
+      </figure>
+    </div>
   </div>
 <?php endif ?>

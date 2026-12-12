@@ -31,33 +31,35 @@ if ($block->location()->value() === "web") {
 
 <?php if ($src !== null): ?>
   <div id="<?= esc($block->id()) ?>" class="mds-blocks-image" data-width="<?= esc($width) ?>">
-    <figure class="mds-blocks-image-group"<?= Html::attr(["data-ratio" => $ratio, "data-crop" => $crop], null, " ") ?>>
-      <?php if (($linkUrl = $link->toUrl()) !== null): ?>
-        <a href="<?= esc($linkUrl) ?>" class="mds-blocks-image-link">
-          <?php snippet("zeimoto-blocks/image-render", [
-            "image" => $image,
-            "src" => $src,
-            "alt" => $alt->value(),
-            "crop" => $crop,
-            "ratio" => $ratio,
-          ]); ?>
-        </a>
-      <?php else: ?>
-        <a href="<?= esc($src) ?>" class="mds-blocks-image-link mds-lightgallery-item" data-no-swup>
-          <?php snippet("zeimoto-blocks/image-render", [
-            "image" => $image,
-            "src" => $src,
-            "alt" => $alt->value(),
-            "crop" => $crop,
-            "ratio" => $ratio,
-          ]); ?>
-        </a>
-      <?php endif ?>
-      <?php if ($caption->isNotEmpty()): ?>
-        <figcaption class="mds-blocks-image-caption">
-          <?= $caption ?>
-        </figcaption>
-      <?php endif ?>
-    </figure>
+    <div class="mds-blocks-image-box">
+      <figure class="mds-blocks-image-group"<?= Html::attr(["data-ratio" => $ratio, "data-crop" => $crop], null, " ") ?>>
+        <?php if (($linkUrl = $link->toUrl()) !== null): ?>
+          <a href="<?= esc($linkUrl) ?>" class="mds-blocks-image-link">
+            <?php snippet("zeimoto-blocks/image-render", [
+              "image" => $image,
+              "src" => $src,
+              "alt" => $alt->value(),
+              "crop" => $crop,
+              "ratio" => $ratio,
+            ]); ?>
+          </a>
+        <?php else: ?>
+          <a href="<?= esc($src) ?>" class="mds-blocks-image-link mds-lightgallery-item" data-no-swup>
+            <?php snippet("zeimoto-blocks/image-render", [
+              "image" => $image,
+              "src" => $src,
+              "alt" => $alt->value(),
+              "crop" => $crop,
+              "ratio" => $ratio,
+            ]); ?>
+          </a>
+        <?php endif ?>
+        <?php if ($caption->isNotEmpty()): ?>
+          <figcaption class="mds-blocks-image-caption">
+            <?= $caption ?>
+          </figcaption>
+        <?php endif ?>
+      </figure>
+    </div>
   </div>
 <?php endif ?>

@@ -14,5 +14,7 @@ $width = $block->width()->or("base")->value();
 ?>
 
 <div id="<?= esc($block->id()) ?>" class="mds-blocks-line" data-width="<?= esc($width) ?>">
-  <hr class="mds-blocks-line-divider">
+  <div class="mds-blocks-line-box">
+    <hr class="mds-blocks-line-divider">
+  </div>
 </div>
