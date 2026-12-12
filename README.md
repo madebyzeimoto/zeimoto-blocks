@@ -17,8 +17,24 @@ the field that holds it.
 
 Everything this plugin owns is named `blocks`: the `zeimoto/blocks` package,
 the `zeimoto-blocks-*` Panel field and classes, the `fields/zeimoto-blocks/*`
-blueprints, the `zeimoto-blocks/*` snippets, and the `.mds-blocks-{type}` frontend
-block roots. Containers belong to the host.
+blueprints, the `zeimoto-blocks/*` snippets, and the `.mds-blocks` frontend
+classes. Containers belong to the host.
+
+Every block renders the same frontend anatomy. The root carries the shared
+`mds-blocks` class and its own `mds-blocks-{type}` class, the box directly inside
+it is always `mds-blocks-box`, and inner parts are named `mds-blocks-{part}`
+without the block type:
+
+```html
+<div class="mds-blocks mds-blocks-lead" data-width="base">
+  <div class="mds-blocks-box">
+    <div class="mds-blocks-content">…</div>
+  </div>
+</div>
+```
+
+A part never takes the name of a block type, so `mds-blocks-text` is always the
+text block's root. Style a part through its block: `.mds-blocks-lead .mds-blocks-copy`.
 
 ## Installation
 
@@ -223,5 +239,5 @@ The lead preview edits its text inline with the same Writer configuration as
 quote, forwarding `toolbar` (`inline: false` by default). The CTA label is an
 inline text input; the CTA page button opens Kirby's page picker dialog,
 limited to the blueprint's `query` (listed top-level pages by default).
-The frontend renders one `mds-blocks-lead` root carrying the shared `data-width`
+The frontend renders one `mds-blocks mds-blocks-lead` root carrying the shared `data-width`
 value, Base by default, like every other bundled block.

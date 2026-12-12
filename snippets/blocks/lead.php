@@ -17,14 +17,14 @@ $width    = $block->width()->or("base")->value();
 ?>
 
 <?php if ($text->isNotEmpty() || $cta !== null): ?>
-  <div id="<?= esc($block->id()) ?>" class="mds-blocks-lead" data-width="<?= esc($width) ?>">
-    <div class="mds-blocks-lead-box">
-      <div class="mds-blocks-lead-content">
+  <div id="<?= esc($block->id()) ?>" class="mds-blocks mds-blocks-lead" data-width="<?= esc($width) ?>">
+    <div class="mds-blocks-box">
+      <div class="mds-blocks-content">
         <?php if ($text->isNotEmpty()): ?>
-          <p class="mds-blocks-lead-text mds-lead"><?= $text->kirbytextinline() ?></p>
+          <p class="mds-blocks-copy mds-lead"><?= $text->kirbytextinline() ?></p>
         <?php endif ?>
         <?php if ($cta !== null): ?>
-          <a class="mds-blocks-lead-button" href="<?= esc($cta->url()) ?>"><?= $ctaLabel->or(t("zeimoto-blocks-lead-cta"))->html() ?></a>
+          <a class="mds-blocks-button" href="<?= esc($cta->url()) ?>"><?= $ctaLabel->or(t("zeimoto-blocks-lead-cta"))->html() ?></a>
         <?php endif ?>
       </div>
     </div>

@@ -22,7 +22,7 @@ if ($block->location()->value() === "kirby") {
     $autoplay = $block->autoplay()->toBool();
     $attrs    = array_filter([
       "autoplay"    => $autoplay,
-      "class"       => "mds-blocks-video-media",
+      "class"       => "mds-blocks-media",
       "controls"    => $block->controls()->toBool(),
       "loop"        => $block->loop()->toBool(),
       "muted"       => $block->muted()->toBool() || $autoplay,
@@ -42,7 +42,7 @@ if ($block->location()->value() === "kirby") {
   $isIframe    = Str::contains($url, "youtu", true) || Str::contains($url, "vimeo", true);
 
   $attrs = [
-    "class"  => "mds-blocks-video-media",
+    "class"  => "mds-blocks-media",
     "height" => $mediaHeight,
     ...($isIframe ? [
       "loading" => "lazy",
@@ -57,13 +57,13 @@ if ($block->location()->value() === "kirby") {
 ?>
 
 <?php if ($videoHtml !== null): ?>
-  <div id="<?= esc($block->id()) ?>" class="mds-blocks-video" data-width="<?= esc($width) ?>">
-    <div class="mds-blocks-video-box">
-      <figure class="mds-blocks-video-group">
+  <div id="<?= esc($block->id()) ?>" class="mds-blocks mds-blocks-video" data-width="<?= esc($width) ?>">
+    <div class="mds-blocks-box">
+      <figure class="mds-blocks-figure">
         <?= $videoHtml ?>
 
         <?php if ($caption->isNotEmpty()): ?>
-          <figcaption class="mds-blocks-video-caption">
+          <figcaption class="mds-blocks-figcaption">
             <?= $caption ?>
           </figcaption>
         <?php endif ?>

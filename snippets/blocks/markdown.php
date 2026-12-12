@@ -15,8 +15,8 @@ $width = $block->width()->or("base")->value();
 ?>
 
 <?php if ($text->isNotEmpty()): ?>
-  <div id="<?= esc($block->id()) ?>" class="mds-blocks-markdown" data-width="<?= esc($width) ?>">
-    <div class="mds-blocks-markdown-box">
+  <div id="<?= esc($block->id()) ?>" class="mds-blocks mds-blocks-markdown" data-width="<?= esc($width) ?>">
+    <div class="mds-blocks-box">
       <?= $text->kt() ?>
     </div>
   </div>

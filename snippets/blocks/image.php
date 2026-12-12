@@ -30,11 +30,11 @@ if ($block->location()->value() === "web") {
 ?>
 
 <?php if ($src !== null): ?>
-  <div id="<?= esc($block->id()) ?>" class="mds-blocks-image" data-width="<?= esc($width) ?>">
-    <div class="mds-blocks-image-box">
-      <figure class="mds-blocks-image-group"<?= Html::attr(["data-ratio" => $ratio, "data-crop" => $crop], null, " ") ?>>
+  <div id="<?= esc($block->id()) ?>" class="mds-blocks mds-blocks-image" data-width="<?= esc($width) ?>">
+    <div class="mds-blocks-box">
+      <figure class="mds-blocks-figure"<?= Html::attr(["data-ratio" => $ratio, "data-crop" => $crop], null, " ") ?>>
         <?php if (($linkUrl = $link->toUrl()) !== null): ?>
-          <a href="<?= esc($linkUrl) ?>" class="mds-blocks-image-link">
+          <a href="<?= esc($linkUrl) ?>" class="mds-blocks-link">
             <?php snippet("zeimoto-blocks/image-render", [
               "image" => $image,
               "src" => $src,
@@ -44,7 +44,7 @@ if ($block->location()->value() === "web") {
             ]); ?>
           </a>
         <?php else: ?>
-          <a href="<?= esc($src) ?>" class="mds-blocks-image-link mds-lightgallery-item" data-no-swup>
+          <a href="<?= esc($src) ?>" class="mds-blocks-link mds-lightgallery-item" data-no-swup>
             <?php snippet("zeimoto-blocks/image-render", [
               "image" => $image,
               "src" => $src,
@@ -55,7 +55,7 @@ if ($block->location()->value() === "web") {
           </a>
         <?php endif ?>
         <?php if ($caption->isNotEmpty()): ?>
-          <figcaption class="mds-blocks-image-caption">
+          <figcaption class="mds-blocks-figcaption">
             <?= $caption ?>
           </figcaption>
         <?php endif ?>

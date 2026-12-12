@@ -20,16 +20,16 @@ $width   = $block->width()->or("base")->value();
 ?>
 
 <?php if ($images->isNotEmpty()): ?>
-  <div id="<?= esc($block->id()) ?>" class="mds-blocks-gallery" data-width="<?= esc($width) ?>">
-    <div class="mds-blocks-gallery-box">
-      <figure class="mds-blocks-gallery-group"<?= Html::attr(["data-ratio" => $ratio, "data-crop" => $crop], null, " ") ?>>
-        <ul class="mds-blocks-gallery-list">
+  <div id="<?= esc($block->id()) ?>" class="mds-blocks mds-blocks-gallery" data-width="<?= esc($width) ?>">
+    <div class="mds-blocks-box">
+      <figure class="mds-blocks-figure"<?= Html::attr(["data-ratio" => $ratio, "data-crop" => $crop], null, " ") ?>>
+        <ul class="mds-blocks-grid">
           <?php foreach ($images as $image): ?>
-            <li class="mds-blocks-gallery-item">
-              <a href="<?= esc($image->url()) ?>" class="mds-blocks-gallery-link mds-lightgallery-item" data-no-swup>
+            <li class="mds-blocks-item">
+              <a href="<?= esc($image->url()) ?>" class="mds-blocks-link mds-lightgallery-item" data-no-swup>
                 <?php snippet("zeimoto-blocks/image-uploaded", [
                   "image" => $image,
-                  "class" => "mds-blocks-gallery-image",
+                  "class" => "mds-blocks-media",
                   "crop" => $crop,
                   "ratio" => $ratio,
                 ]); ?>
@@ -38,7 +38,7 @@ $width   = $block->width()->or("base")->value();
           <?php endforeach ?>
         </ul>
         <?php if ($caption->isNotEmpty()): ?>
-          <figcaption class="mds-blocks-gallery-caption">
+          <figcaption class="mds-blocks-figcaption">
             <?= $caption ?>
           </figcaption>
         <?php endif ?>

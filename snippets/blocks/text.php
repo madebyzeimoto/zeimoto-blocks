@@ -15,8 +15,8 @@ $width = $block->width()->or("base")->value();
 ?>
 
 <?php if ($text->isNotEmpty()): ?>
-  <div id="<?= esc($block->id()) ?>" class="mds-blocks-text" data-width="<?= esc($width) ?>">
-    <div class="mds-blocks-text-box">
+  <div id="<?= esc($block->id()) ?>" class="mds-blocks mds-blocks-text" data-width="<?= esc($width) ?>">
+    <div class="mds-blocks-box">
       <?= $text ?>
     </div>
   </div>

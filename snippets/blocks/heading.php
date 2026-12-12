@@ -20,9 +20,9 @@ if (in_array($level, ["h2", "h3", "h4", "h5", "h6"], true) === false) {
 ?>
 
 <?php if ($text->isNotEmpty()): ?>
-  <div id="<?= esc($block->id()) ?>" class="mds-blocks-heading" data-width="<?= esc($width) ?>">
-    <div class="mds-blocks-heading-box">
-      <<?= $level ?> class="mds-blocks-heading-title"><?= $text ?></<?= $level ?>>
+  <div id="<?= esc($block->id()) ?>" class="mds-blocks mds-blocks-heading" data-width="<?= esc($width) ?>">
+    <div class="mds-blocks-box">
+      <<?= $level ?> class="mds-blocks-title"><?= $text ?></<?= $level ?>>
     </div>
   </div>
 <?php endif ?>

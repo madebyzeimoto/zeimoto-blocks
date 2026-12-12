@@ -13,8 +13,8 @@ declare(strict_types=1);
 $width = $block->width()->or("base")->value();
 ?>
 
-<div id="<?= esc($block->id()) ?>" class="mds-blocks-line" data-width="<?= esc($width) ?>">
-  <div class="mds-blocks-line-box">
-    <hr class="mds-blocks-line-divider">
+<div id="<?= esc($block->id()) ?>" class="mds-blocks mds-blocks-line" data-width="<?= esc($width) ?>">
+  <div class="mds-blocks-box">
+    <hr class="mds-blocks-divider">
   </div>
 </div>

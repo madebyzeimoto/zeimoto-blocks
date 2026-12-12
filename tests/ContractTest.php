@@ -100,18 +100,18 @@ final class ContractTest extends PluginTestCase
   {
     $this->app([], ["children" => [["slug" => "about", "num" => 1, "content" => ["title" => "About"]]]]);
     $html = snippet("blocks/lead", ["block" => new Block(["type" => "lead", "content" => ["text" => "Hello <strong>world</strong>", "cta" => "- about", "ctaLabel" => "Learn & more"]])], true);
-    self::assertStringContainsString('class="mds-blocks-lead" data-width="base"', $html);
-    self::assertStringContainsString('class="mds-blocks-lead-text mds-lead">Hello <strong>world</strong></p>', $html);
+    self::assertStringContainsString('class="mds-blocks mds-blocks-lead" data-width="base"', $html);
+    self::assertStringContainsString('class="mds-blocks-copy mds-lead">Hello <strong>world</strong></p>', $html);
     self::assertStringContainsString('href="http://localhost/about"', $html);
     self::assertStringContainsString(">Learn &amp; more</a>", $html);
 
     $html = snippet("blocks/lead", ["block" => new Block(["type" => "lead", "content" => ["cta" => "- about", "width" => "base"]])], true);
-    self::assertStringContainsString('class="mds-blocks-lead" data-width="base"', $html);
+    self::assertStringContainsString('class="mds-blocks mds-blocks-lead" data-width="base"', $html);
     self::assertStringContainsString(">Read more</a>", $html);
-    self::assertStringNotContainsString("mds-blocks-lead-text", $html);
+    self::assertStringNotContainsString("mds-blocks-copy", $html);
 
     $html = snippet("blocks/lead", ["block" => new Block(["type" => "lead", "content" => ["text" => "Only text"]])], true);
-    self::assertStringNotContainsString("mds-blocks-lead-button", $html);
+    self::assertStringNotContainsString("mds-blocks-button", $html);
   }
 
   public function testFrontendTextUsesNamespacedPluginTranslations(): void
