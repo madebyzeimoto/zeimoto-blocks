@@ -16,7 +16,7 @@ export default {
       return this.field("text", {})
     },
     ctaLabelField() {
-      return this.field("ctaLabel", {})
+      return this.field("ctalabel", {})
     },
     ctaIds() {
       return (this.content.cta ?? [])
@@ -69,8 +69,8 @@ export default {
             class: "k-block-type-lead-cta-label",
             disabled: this.disabled,
             placeholder: this.ctaLabelField.placeholder ?? "CTA label …",
-            value: this.content.ctaLabel,
-            onInput: (value) => this.update({ ctaLabel: value }),
+            value: this.content.ctalabel,
+            onInput: (value) => this.update({ ctalabel: value }),
           }),
         ]),
       ]

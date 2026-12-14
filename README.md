@@ -239,5 +239,7 @@ The lead preview edits its text inline with the same Writer configuration as
 quote, forwarding `toolbar` (`inline: false` by default). The CTA label is an
 inline text input; the CTA page button opens Kirby's page picker dialog,
 limited to the blueprint's `query` (listed top-level pages by default).
+The editor reads and updates `ctalabel`, matching Kirby's normalized content keys,
+so saved CTA labels remain visible when the block is reloaded.
 The frontend renders one `mds-blocks mds-blocks-lead` root carrying the shared `data-width`
 value, Base by default, like every other bundled block.

@@ -29,7 +29,7 @@ test("lead editor renders text and CTA controls and preserves updates", () => {
   const updates = []
   const editor = {
     disabled: false,
-    content: { text: "Lead", ctaLabel: "Go" },
+    content: { text: "Lead", ctalabel: "Go" },
     textField: { placeholder: "Text", marks: ["bold"], toolbar: { inline: false } },
     ctaLabelField: { placeholder: "Label" },
     ctaIds: ["page://about"],
@@ -47,7 +47,7 @@ test("lead editor renders text and CTA controls and preserves updates", () => {
   const [page, label] = cta.children
   assert.equal(label.data.props.value, "Go")
   label.data.on.input("Read")
-  assert.equal(updates.at(-1).ctaLabel, "Read")
+  assert.equal(updates.at(-1).ctalabel, "Read")
   assert.equal(page.tag, "k-zeimoto-lead-pagepicker")
   assert.equal(page.data.props.value, editor.ctaIds)
   assert.equal(page.data.props.multiple, false)
@@ -56,6 +56,11 @@ test("lead editor renders text and CTA controls and preserves updates", () => {
   assert.deepEqual(updates.at(-1).cta, ["page://contact"])
   page.data.on.input([])
   assert.deepEqual(updates.at(-1).cta, [])
+})
+
+test("lead resolves the saved CTA label field configuration", () => {
+  const field = { placeholder: "Saved label" }
+  assert.equal(lead.computed.ctaLabelField.call({ field: (name) => (name === "ctalabel" ? field : undefined) }), field)
 })
 
 test("lead retains the floating toolbar and prompts for a page when empty", () => {
